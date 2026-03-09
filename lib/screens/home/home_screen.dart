@@ -233,8 +233,19 @@ class HomeScreen extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        gradient: AppTheme.cardGradient,
+        color: AppTheme.cardBackground,
         borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: AppTheme.divider.withOpacity(0.5),
+          width: 1,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.04),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
       child: Row(
         children: [
@@ -278,8 +289,19 @@ class CalorieCircleWidget extends StatelessWidget {
         return Container(
           padding: const EdgeInsets.all(24),
           decoration: BoxDecoration(
-            gradient: AppTheme.cardGradient,
+            color: AppTheme.cardBackground,
             borderRadius: BorderRadius.circular(24),
+            border: Border.all(
+              color: AppTheme.divider.withOpacity(0.5),
+              width: 1,
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.04),
+                blurRadius: 8,
+                offset: const Offset(0, 2),
+              ),
+            ],
           ),
           child: Column(
             children: [
@@ -351,9 +373,9 @@ class CalorieCircleWidget extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
-                  _buildMacro('Protein', '85g', Colors.red),
-                  _buildMacro('Carbs', '210g', Colors.orange),
-                  _buildMacro('Fat', '62g', Colors.yellow),
+                  _buildMacro('Protein', '85g', '120g', 0.71, AppTheme.caloriesColor),
+                  _buildMacro('Carbs', '210g', '300g', 0.70, AppTheme.secondary),
+                  _buildMacro('Fat', '62g', '80g', 0.78, AppTheme.warningColor),
                 ],
               ),
             ],
@@ -363,26 +385,56 @@ class CalorieCircleWidget extends StatelessWidget {
     );
   }
 
-  Widget _buildMacro(String label, String value, Color color) {
-    return Column(
-      children: [
-        Container(
-          width: 8,
-          height: 8,
-          decoration: BoxDecoration(
-            color: color,
-            shape: BoxShape.circle,
+  Widget _buildMacro(String label, String value, String goal, double progress, Color color) {
+    return Expanded(
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12),
+        margin: const EdgeInsets.symmetric(horizontal: 4),
+        decoration: BoxDecoration(
+          color: AppTheme.cardBackground,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: AppTheme.divider.withOpacity(0.5),
+            width: 1,
           ),
         ),
-        const SizedBox(height: 8),
-        Text(value, style: AppTheme.bodyLarge),
-        const SizedBox(height: 4),
-        Text(
-          label,
-          style: AppTheme.bodySmall,
+        child: Column(
+          children: [
+            // Value with color
+            Text(
+              value,
+              style: TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+                color: color,
+              ),
+            ),
+            const SizedBox(height: 4),
+            // Label
+            Text(
+              label,
+              style: AppTheme.bodySmall.copyWith(
+                color: AppTheme.textSecondary,
+                fontSize: 12,
+              ),
+            ),
+          ],
         ),
-      ],
+      ),
     );
+  }
+
+  IconData _getMacroIcon(String label) {
+    switch (label) {
+      case 'Protein':
+        return Icons.egg_outlined;
+      case 'Carbs':
+        return Icons.grain;
+      case 'Fat':
+        return Icons.water_drop_outlined;
+      default:
+        return Icons.circle;
+    }
   }
 }
 
@@ -397,26 +449,37 @@ class GradientCircularProgressPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    final center = Offset(size.width / 2, size.height / 2);
+    final radius = (size.width - strokeWidth) / 2;
+    
+    // 1. Vẽ background circle (vòng mờ)
+    final bgPaint = Paint()
+      ..color = AppTheme.primary.withOpacity(0.15)
+      ..strokeCap = StrokeCap.round
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = strokeWidth;
+    
+    canvas.drawCircle(center, radius, bgPaint);
+    
+    // 2. Vẽ progress arc (vòng gradient)
     final rect = Offset.zero & size;
     final gradient = const SweepGradient(
       colors: [
-        AppTheme.primaryGreen,
-        AppTheme.darkGreen,
-        AppTheme.primaryGreen,
+        AppTheme.primary,
+        AppTheme.primaryDark,
+        AppTheme.primary,
       ],
       stops: [0.0, 0.5, 1.0],
       startAngle: 0.0,
       endAngle: math.pi * 2,
     );
 
-    final paint = Paint()
+    final progressPaint = Paint()
       ..shader = gradient.createShader(rect)
       ..strokeCap = StrokeCap.round
       ..style = PaintingStyle.stroke
       ..strokeWidth = strokeWidth;
 
-    final center = Offset(size.width / 2, size.height / 2);
-    final radius = (size.width - strokeWidth) / 2;
     const startAngle = -math.pi / 2;
     final sweepAngle = 2 * math.pi * progress;
 
@@ -425,7 +488,7 @@ class GradientCircularProgressPainter extends CustomPainter {
       startAngle,
       sweepAngle,
       false,
-      paint,
+      progressPaint,
     );
   }
 
@@ -442,11 +505,12 @@ class HealthScoreCard extends StatelessWidget {
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [AppTheme.darkNavy, AppTheme.cardBackground],
+          colors: [AppTheme.cardBackground, AppTheme.secondaryBackground],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(20),
+        boxShadow: AppTheme.softShadow,
       ),
       child: Row(
         children: [

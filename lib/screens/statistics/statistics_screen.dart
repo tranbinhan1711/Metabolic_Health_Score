@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
 import '../../theme/app_theme.dart';
+import '../water/water_tracking_screen.dart';
+import '../workout/workout_tracking_screen.dart';
+import '../sleep/sleep_detail_screen.dart';
+import '../food/meal_logging_screen.dart';
 
 class StatisticsScreen extends StatefulWidget {
   const StatisticsScreen({super.key});
@@ -143,8 +147,19 @@ class WeightChartCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        gradient: AppTheme.cardGradient,
+        color: AppTheme.cardBackground,
         borderRadius: BorderRadius.circular(20),
+        border: Border.all(
+          color: AppTheme.divider.withOpacity(0.5),
+          width: 1,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.04),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
       child: Column(
         children: [
@@ -275,8 +290,19 @@ class CalorieChartCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        gradient: AppTheme.cardGradient,
+        color: AppTheme.cardBackground,
         borderRadius: BorderRadius.circular(20),
+        border: Border.all(
+          color: AppTheme.divider.withOpacity(0.5),
+          width: 1,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.04),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
       child: Column(
         children: [
@@ -384,8 +410,19 @@ class SleepChartCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        gradient: AppTheme.cardGradient,
+        color: AppTheme.cardBackground,
         borderRadius: BorderRadius.circular(20),
+        border: Border.all(
+          color: AppTheme.divider.withOpacity(0.5),
+          width: 1,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.04),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
       child: Column(
         children: [
@@ -503,42 +540,83 @@ class WeeklySummaryCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [AppTheme.darkNavy, AppTheme.cardBackground],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(
+            colors: [AppTheme.cardBackground, AppTheme.secondaryBackground],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
+          borderRadius: BorderRadius.circular(20),
+          boxShadow: AppTheme.softShadow,
         ),
-        borderRadius: BorderRadius.circular(20),
-      ),
       child: Column(
         children: [
-          _buildSummaryRow(
-            Icons.local_fire_department,
-            'Calories Burned',
-            '12,456 kcal',
-            Colors.orange,
+          GestureDetector(
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const MealLoggingScreen(),
+                ),
+              );
+            },
+            child: _buildSummaryRow(
+              Icons.local_fire_department,
+              'Calories Burned',
+              '12,456 kcal',
+              Colors.orange,
+            ),
           ),
           const Divider(color: AppTheme.cardBackground, height: 32),
-          _buildSummaryRow(
-            Icons.directions_walk,
-            'Total Steps',
-            '58,943 steps',
-            Colors.blue,
+          GestureDetector(
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const WorkoutTrackingScreen(),
+                ),
+              );
+            },
+            child: _buildSummaryRow(
+              Icons.directions_walk,
+              'Total Steps',
+              '58,943 steps',
+              Colors.blue,
+            ),
           ),
           const Divider(color: AppTheme.cardBackground, height: 32),
-          _buildSummaryRow(
-            Icons.nightlight_round,
-            'Avg Sleep',
-            '7.2 hours',
-            Colors.purple,
+          GestureDetector(
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const SleepDetailScreen(),
+                ),
+              );
+            },
+            child: _buildSummaryRow(
+              Icons.nightlight_round,
+              'Avg Sleep',
+              '7.2 hours',
+              Colors.purple,
+            ),
           ),
           const Divider(color: AppTheme.cardBackground, height: 32),
-          _buildSummaryRow(
-            Icons.water_drop,
-            'Water Intake',
-            '14.8 liters',
-            Colors.cyan,
+          GestureDetector(
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const WaterTrackingScreen(),
+                ),
+              );
+            },
+            child: _buildSummaryRow(
+              Icons.water_drop,
+              'Water Intake',
+              '14.8 liters',
+              Colors.cyan,
+            ),
           ),
         ],
       ),

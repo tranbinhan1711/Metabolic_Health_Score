@@ -180,11 +180,18 @@ class WearablesConnectionScreen extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        gradient: AppTheme.cardGradient,
+        color: AppTheme.cardBackground,
         borderRadius: BorderRadius.circular(20),
         border: isConnected
             ? Border.all(color: AppTheme.primaryGreen, width: 2)
-            : null,
+            : Border.all(color: AppTheme.divider.withOpacity(0.5), width: 1),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.04),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
       child: Row(
         children: [
@@ -264,11 +271,18 @@ class WearablesConnectionScreen extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        gradient: AppTheme.cardGradient,
+        color: AppTheme.cardBackground,
         borderRadius: BorderRadius.circular(16),
         border: isConnected
             ? Border.all(color: AppTheme.primaryGreen, width: 1.5)
-            : null,
+            : Border.all(color: AppTheme.divider.withOpacity(0.5), width: 1),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.04),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
       child: Row(
         children: [

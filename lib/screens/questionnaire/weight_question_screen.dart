@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../../providers/app_state.dart';
 import '../../theme/app_theme.dart';
@@ -15,17 +14,13 @@ class WeightQuestionScreen extends StatefulWidget {
 }
 
 class _WeightQuestionScreenState extends State<WeightQuestionScreen> {
-  final TextEditingController _weightController = TextEditingController(text: '70');
+  double _weight = 70.0;
   String _unit = 'kg';
 
   @override
-  void dispose() {
-    _weightController.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
+    final displayWeight = _unit == 'kg' ? _weight : _weight * 2.20462;
+    
     return Padding(
       padding: const EdgeInsets.all(24),
       child: Column(
@@ -43,29 +38,16 @@ class _WeightQuestionScreenState extends State<WeightQuestionScreen> {
           ),
           const SizedBox(height: 60),
 
-          // Weight input
+          // Weight display
           Center(
             child: Column(
               children: [
-                Container(
-                  width: 200,
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  child: TextField(
-                    controller: _weightController,
-                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontSize: 64,
-                      fontWeight: FontWeight.bold,
-                      color: AppTheme.primaryGreen,
-                    ),
-                    decoration: const InputDecoration(
-                      border: InputBorder.none,
-                      filled: false,
-                    ),
-                    inputFormatters: [
-                      FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,1}')),
-                    ],
+                Text(
+                  displayWeight.toStringAsFixed(1),
+                  style: const TextStyle(
+                    fontSize: 72,
+                    fontWeight: FontWeight.bold,
+                    color: AppTheme.primaryGreen,
                   ),
                 ),
                 Text(
@@ -73,6 +55,57 @@ class _WeightQuestionScreenState extends State<WeightQuestionScreen> {
                   style: AppTheme.heading3.copyWith(
                     color: AppTheme.textSecondary,
                   ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 60),
+
+          // Slider with scale
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: Column(
+              children: [
+                SliderTheme(
+                  data: SliderTheme.of(context).copyWith(
+                    trackHeight: 4,
+                    activeTrackColor: AppTheme.primaryGreen,
+                    inactiveTrackColor: AppTheme.divider,
+                    thumbColor: AppTheme.primaryGreen,
+                    thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 12),
+                    overlayColor: AppTheme.primaryGreen.withOpacity(0.2),
+                    overlayShape: const RoundSliderOverlayShape(overlayRadius: 24),
+                  ),
+                  child: Slider(
+                    value: _weight,
+                    min: 30,
+                    max: 200,
+                    divisions: 170,
+                    onChanged: (value) {
+                      setState(() {
+                        _weight = value;
+                      });
+                    },
+                  ),
+                ),
+                const SizedBox(height: 8),
+                // Scale labels
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      '30 kg',
+                      style: AppTheme.bodySmall.copyWith(
+                        color: AppTheme.textTertiary,
+                      ),
+                    ),
+                    Text(
+                      '200 kg',
+                      style: AppTheme.bodySmall.copyWith(
+                        color: AppTheme.textTertiary,
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),
@@ -102,14 +135,11 @@ class _WeightQuestionScreenState extends State<WeightQuestionScreen> {
           GradientButton(
             text: 'Continue',
             onPressed: () {
-              final weight = double.tryParse(_weightController.text) ?? 0;
-              if (weight > 0) {
-                final appState = Provider.of<AppState>(context, listen: false);
-                final profile = appState.userProfile;
-                profile.weight = _unit == 'kg' ? weight : weight * 0.453592;
-                appState.updateUserProfile(profile);
-                widget.onNext();
-              }
+              final appState = Provider.of<AppState>(context, listen: false);
+              final profile = appState.userProfile;
+              profile.weight = _weight;
+              appState.updateUserProfile(profile);
+              widget.onNext();
             },
           ),
         ],

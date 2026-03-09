@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../../providers/app_state.dart';
 import '../../theme/app_theme.dart';
@@ -15,17 +14,13 @@ class HeightQuestionScreen extends StatefulWidget {
 }
 
 class _HeightQuestionScreenState extends State<HeightQuestionScreen> {
-  final TextEditingController _heightController = TextEditingController(text: '170');
+  double _height = 170.0;
   String _unit = 'cm';
 
   @override
-  void dispose() {
-    _heightController.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
+    final displayHeight = _unit == 'cm' ? _height : _height / 30.48;
+    
     return Padding(
       padding: const EdgeInsets.all(24),
       child: Column(
@@ -43,29 +38,16 @@ class _HeightQuestionScreenState extends State<HeightQuestionScreen> {
           ),
           const SizedBox(height: 60),
 
-          // Height input
+          // Height display
           Center(
             child: Column(
               children: [
-                Container(
-                  width: 200,
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  child: TextField(
-                    controller: _heightController,
-                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontSize: 64,
-                      fontWeight: FontWeight.bold,
-                      color: AppTheme.primaryGreen,
-                    ),
-                    decoration: const InputDecoration(
-                      border: InputBorder.none,
-                      filled: false,
-                    ),
-                    inputFormatters: [
-                      FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,1}')),
-                    ],
+                Text(
+                  displayHeight.toStringAsFixed(1),
+                  style: const TextStyle(
+                    fontSize: 72,
+                    fontWeight: FontWeight.bold,
+                    color: AppTheme.primaryGreen,
                   ),
                 ),
                 Text(
@@ -73,6 +55,57 @@ class _HeightQuestionScreenState extends State<HeightQuestionScreen> {
                   style: AppTheme.heading3.copyWith(
                     color: AppTheme.textSecondary,
                   ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 60),
+
+          // Slider with scale
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: Column(
+              children: [
+                SliderTheme(
+                  data: SliderTheme.of(context).copyWith(
+                    trackHeight: 4,
+                    activeTrackColor: AppTheme.primaryGreen,
+                    inactiveTrackColor: AppTheme.divider,
+                    thumbColor: AppTheme.primaryGreen,
+                    thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 12),
+                    overlayColor: AppTheme.primaryGreen.withOpacity(0.2),
+                    overlayShape: const RoundSliderOverlayShape(overlayRadius: 24),
+                  ),
+                  child: Slider(
+                    value: _height,
+                    min: 100,
+                    max: 250,
+                    divisions: 150,
+                    onChanged: (value) {
+                      setState(() {
+                        _height = value;
+                      });
+                    },
+                  ),
+                ),
+                const SizedBox(height: 8),
+                // Scale labels
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      '100 cm',
+                      style: AppTheme.bodySmall.copyWith(
+                        color: AppTheme.textTertiary,
+                      ),
+                    ),
+                    Text(
+                      '250 cm',
+                      style: AppTheme.bodySmall.copyWith(
+                        color: AppTheme.textTertiary,
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),
@@ -102,14 +135,11 @@ class _HeightQuestionScreenState extends State<HeightQuestionScreen> {
           GradientButton(
             text: 'Continue',
             onPressed: () {
-              final height = double.tryParse(_heightController.text) ?? 0;
-              if (height > 0) {
-                final appState = Provider.of<AppState>(context, listen: false);
-                final profile = appState.userProfile;
-                profile.height = _unit == 'cm' ? height : height * 30.48;
-                appState.updateUserProfile(profile);
-                widget.onNext();
-              }
+              final appState = Provider.of<AppState>(context, listen: false);
+              final profile = appState.userProfile;
+              profile.height = _height;
+              appState.updateUserProfile(profile);
+              widget.onNext();
             },
           ),
         ],

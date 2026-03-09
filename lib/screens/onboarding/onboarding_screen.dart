@@ -188,10 +188,23 @@ class OnboardingPageWidget extends StatelessWidget {
               shape: BoxShape.circle,
               gradient: AppTheme.greenGradient,
               boxShadow: [
+                // Outer softer glow
                 BoxShadow(
-                  color: AppTheme.primaryGreen.withOpacity(0.3),
+                  color: AppTheme.primaryGreen.withOpacity(0.15),
+                  blurRadius: 60,
+                  spreadRadius: 20,
+                ),
+                // Middle glow
+                BoxShadow(
+                  color: AppTheme.primaryGreen.withOpacity(0.25),
                   blurRadius: 40,
                   spreadRadius: 10,
+                ),
+                // Inner stronger glow
+                BoxShadow(
+                  color: AppTheme.primaryGreen.withOpacity(0.4),
+                  blurRadius: 20,
+                  spreadRadius: 5,
                 ),
               ],
             ),

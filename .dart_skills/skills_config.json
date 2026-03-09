@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "installations": {
+    "cursor": {
+      "flutter": {
+        "skills": [
+          {
+            "name": "flutter-accessibility",
+            "installedAt": "2026-03-09T07:38:54.004756Z"
+          },
+          {
+            "name": "flutter-animation",
+            "installedAt": "2026-03-09T07:38:54.006928Z"
+          },
+          {
+            "name": "flutter-app-size",
+            "installedAt": "2026-03-09T07:38:54.009253Z"
+          },
+          {
+            "name": "flutter-architecture",
+            "installedAt": "2026-03-09T07:38:54.012900Z"
+          },
+          {
+            "name": "flutter-caching",
+            "installedAt": "2026-03-09T07:38:54.017383Z"
+          },
+          {
+            "name": "flutter-concurrency",
+            "installedAt": "2026-03-09T07:38:54.022383Z"
+          },
+          {
+            "name": "flutter-databases",
+            "installedAt": "2026-03-09T07:38:54.024383Z"
+          },
+          {
+            "name": "flutter-environment-setup-linux",
+            "installedAt": "2026-03-09T07:38:54.028455Z"
+          },
+          {
+            "name": "flutter-environment-setup-macos",
+            "installedAt": "2026-03-09T07:38:54.033437Z"
+          },
+          {
+            "name": "flutter-environment-setup-windows",
+            "installedAt": "2026-03-09T07:38:54.041847Z"
+          },
+          {
+            "name": "flutter-http-and-json",
+            "installedAt": "2026-03-09T07:38:54.045847Z"
+          },
+          {
+            "name": "flutter-layout",
+            "installedAt": "2026-03-09T07:38:54.057745Z"
+          },
+          {
+            "name": "flutter-localization",
+            "installedAt": "2026-03-09T07:38:54.070874Z"
+          },
+          {
+            "name": "flutter-native-interop",
+            "installedAt": "2026-03-09T07:38:54.083696Z"
+          },
+          {
+            "name": "flutter-performance",
+            "installedAt": "2026-03-09T07:38:54.088696Z"
+          },
+          {
+            "name": "flutter-platform-views",
+            "installedAt": "2026-03-09T07:38:54.095696Z"
+          },
+          {
+            "name": "flutter-plugins",
+            "installedAt": "2026-03-09T07:38:54.112697Z"
+          },
+          {
+            "name": "flutter-routing-and-navigation",
+            "installedAt": "2026-03-09T07:38:54.123190Z"
+          },
+          {
+            "name": "flutter-state-management",
+            "installedAt": "2026-03-09T07:38:54.125354Z"
+          },
+          {
+            "name": "flutter-testing",
+            "installedAt": "2026-03-09T07:38:54.129388Z"
+          },
+          {
+            "name": "flutter-theming",
+            "installedAt": "2026-03-09T07:38:54.135785Z"
+          }
+        ]
+      }
+    }
+  }
+}

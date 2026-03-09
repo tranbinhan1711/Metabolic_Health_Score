@@ -6,6 +6,7 @@ import '../food/meal_logging_screen.dart';
 import '../workout/workout_tracking_screen.dart';
 import '../sleep/sleep_detail_screen.dart';
 import '../weight/weight_tracking_screen.dart';
+import '../water/water_tracking_screen.dart';
 
 class ActivitiesScreen extends StatelessWidget {
   const ActivitiesScreen({super.key});
@@ -71,7 +72,7 @@ class ActivitiesScreen extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 28,
                         fontWeight: FontWeight.bold,
-                        color: Colors.white,
+                        color: AppTheme.textPrimary,
                       ),
                     ),
                     const SizedBox(height: 24),
@@ -80,85 +81,112 @@ class ActivitiesScreen extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.all(32),
                       decoration: BoxDecoration(
-                        gradient: AppTheme.cardGradient,
+                        color: AppTheme.cardBackground,
                         borderRadius: BorderRadius.circular(24),
-                      ),
-                      child: Column(
-                        children: [
-                          // Activity Rings
-                          SizedBox(
-                            width: 220,
-                            height: 220,
-                            child: Stack(
-                              alignment: Alignment.center,
-                              children: [
-                                // Outer ring - Green (Steps)
-                                SizedBox(
-                                  width: 220,
-                                  height: 220,
-                                  child: CustomPaint(
-                                    painter: ActivityRingPainter(
-                                      progress: 0.84,
-                                      color: AppTheme.primaryGreen,
-                                      strokeWidth: 18,
-                                    ),
-                                  ),
-                                ),
-                                // Middle ring - Cyan (Exercise)
-                                SizedBox(
-                                  width: 170,
-                                  height: 170,
-                                  child: CustomPaint(
-                                    painter: ActivityRingPainter(
-                                      progress: 0.70,
-                                      color: Colors.cyan,
-                                      strokeWidth: 18,
-                                    ),
-                                  ),
-                                ),
-                                // Inner ring - Orange (Calories)
-                                SizedBox(
-                                  width: 120,
-                                  height: 120,
-                                  child: CustomPaint(
-                                    painter: ActivityRingPainter(
-                                      progress: 0.91,
-                                      color: Colors.orange,
-                                      strokeWidth: 18,
-                                    ),
-                                  ),
-                                ),
-                                // Center content
-                                Column(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    const Icon(
-                                      Icons.bolt,
-                                      color: AppTheme.primaryGreen,
-                                      size: 32,
-                                    ),
-                                    const SizedBox(height: 8),
-                                    const Text(
-                                      '84%',
-                                      style: TextStyle(
-                                        fontSize: 36,
-                                        fontWeight: FontWeight.bold,
-                                        color: Colors.white,
-                                      ),
-                                    ),
-                                    Text(
-                                      'Daily Goal',
-                                      style: TextStyle(
-                                        fontSize: 14,
-                                        color: Colors.white.withOpacity(0.7),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ],
-                            ),
+                        border: Border.all(
+                          color: AppTheme.divider.withOpacity(0.5),
+                          width: 1,
+                        ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withOpacity(0.04),
+                            blurRadius: 8,
+                            offset: const Offset(0, 2),
                           ),
                         ],
+                      ),
+                      child: Center(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            // Activity Rings
+                            SizedBox(
+                              width: 220,
+                              height: 220,
+                              child: Stack(
+                                alignment: Alignment.center,
+                                children: [
+                                  // Outer ring - Green (Steps)
+                                  Center(
+                                    child: SizedBox(
+                                      width: 220,
+                                      height: 220,
+                                      child: CustomPaint(
+                                        painter: ActivityRingPainter(
+                                          progress: 0.84,
+                                          color: AppTheme.primary,
+                                          strokeWidth: 18,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  // Middle ring - Cyan (Exercise)
+                                  Center(
+                                    child: SizedBox(
+                                      width: 170,
+                                      height: 170,
+                                      child: CustomPaint(
+                                        painter: ActivityRingPainter(
+                                          progress: 0.70,
+                                          color: AppTheme.waterColor,
+                                          strokeWidth: 18,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  // Inner ring - Orange (Calories)
+                                  Center(
+                                    child: SizedBox(
+                                      width: 120,
+                                      height: 120,
+                                      child: CustomPaint(
+                                        painter: ActivityRingPainter(
+                                          progress: 0.91,
+                                          color: AppTheme.caloriesColor,
+                                          strokeWidth: 18,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  // Center content
+                                  Center(
+                                    child: Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      crossAxisAlignment: CrossAxisAlignment.center,
+                                      children: [
+                                        Icon(
+                                          Icons.bolt,
+                                          color: AppTheme.primaryGreen,
+                                          size: 24,
+                                        ),
+                                        const SizedBox(height: 4),
+                                        const Text(
+                                          '84%',
+                                          style: TextStyle(
+                                            fontSize: 28,
+                                            fontWeight: FontWeight.bold,
+                                            color: AppTheme.textPrimary,
+                                            height: 1.0,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 2),
+                                        const Text(
+                                          'Daily Goal',
+                                          style: TextStyle(
+                                            fontSize: 11,
+                                            color: AppTheme.textSecondary,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                     const SizedBox(height: 24),
@@ -195,8 +223,19 @@ class ActivitiesScreen extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.all(20),
                       decoration: BoxDecoration(
-                        gradient: AppTheme.cardGradient,
+                        color: AppTheme.cardBackground,
                         borderRadius: BorderRadius.circular(16),
+                        border: Border.all(
+                          color: AppTheme.divider.withOpacity(0.5),
+                          width: 1,
+                        ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withOpacity(0.04),
+                            blurRadius: 8,
+                            offset: const Offset(0, 2),
+                          ),
+                        ],
                       ),
                       child: Row(
                         children: [
@@ -232,7 +271,7 @@ class ActivitiesScreen extends StatelessWidget {
                                   style: TextStyle(
                                     fontSize: 24,
                                     fontWeight: FontWeight.bold,
-                                    color: Colors.white,
+                                    color: AppTheme.textPrimary,
                                   ),
                                 ),
                               ],
@@ -287,8 +326,19 @@ class ActivitiesScreen extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.all(20),
                       decoration: BoxDecoration(
-                        gradient: AppTheme.cardGradient,
+                        color: AppTheme.cardBackground,
                         borderRadius: BorderRadius.circular(20),
+                        border: Border.all(
+                          color: AppTheme.divider.withOpacity(0.5),
+                          width: 1,
+                        ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withOpacity(0.04),
+                            blurRadius: 8,
+                            offset: const Offset(0, 2),
+                          ),
+                        ],
                       ),
                       child: Column(
                         children: [
@@ -405,6 +455,46 @@ class ActivitiesScreen extends StatelessWidget {
                         ),
                       ],
                     ),
+                    const SizedBox(height: 12),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: GestureDetector(
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => const SleepDetailScreen(),
+                                ),
+                              );
+                            },
+                            child: _buildQuickActionCard(
+                              'Sleep',
+                              Icons.bedtime,
+                              Colors.purple,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: GestureDetector(
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => const WaterTrackingScreen(),
+                                ),
+                              );
+                            },
+                            child: _buildQuickActionCard(
+                              'Water',
+                              Icons.water_drop,
+                              Colors.cyan,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                   ],
                 ),
               ),
@@ -426,8 +516,19 @@ class ActivitiesScreen extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        gradient: AppTheme.cardGradient,
+        color: AppTheme.cardBackground,
         borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: AppTheme.divider.withOpacity(0.5),
+          width: 1,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.04),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -453,7 +554,7 @@ class ActivitiesScreen extends StatelessWidget {
             style: const TextStyle(
               fontSize: 28,
               fontWeight: FontWeight.bold,
-              color: Colors.white,
+              color: AppTheme.textPrimary,
             ),
           ),
           const SizedBox(height: 4),
@@ -525,8 +626,19 @@ class ActivitiesScreen extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 20),
       decoration: BoxDecoration(
-        gradient: AppTheme.cardGradient,
+        color: AppTheme.cardBackground,
         borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: AppTheme.divider.withOpacity(0.5),
+          width: 1,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.04),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
       child: Column(
         children: [
